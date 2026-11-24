@@ -153,7 +153,6 @@ export function EpisodeFrame({ embedSrc, src, title, episodeId, startAt, canSave
           title={title}
           loading="lazy"
           allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
           className="absolute inset-0 size-full border-0 bg-black"
           style={{ colorScheme: "dark" }}
         />
