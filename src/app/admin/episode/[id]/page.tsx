@@ -41,7 +41,7 @@ export default async function EditEpisodePage({
 
   return (
     <div className="max-w-2xl space-y-8">
-      <Link href={`/admin/title/${episode.title_id}`} className="text-sm text-snow-dim hover:text-snow">
+      <Link prefetch={false} href={`/admin/title/${episode.title_id}`} className="text-sm text-snow-dim hover:text-snow">
         ← {title ? title.title_ru : "Назад"}
       </Link>
       <h1 className="text-2xl font-bold">

@@ -6,9 +6,9 @@ export function QuickLinks({ t }: { t: Dict }) {
   return (
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
       <Link href="/random" prefetch={false} className={cls}>🎲 {t.randomAnime}</Link>
-      <Link href="/schedule" className={cls}>📅 {t.schedule}</Link>
-      <Link href="/top" className={cls}>🏆 {t.top}</Link>
-      <Link href="/users" className={cls}>👥 {t.users}</Link>
+      <Link prefetch={false} href="/schedule" className={cls}>📅 {t.schedule}</Link>
+      <Link prefetch={false} href="/top" className={cls}>🏆 {t.top}</Link>
+      <Link prefetch={false} href="/users" className={cls}>👥 {t.users}</Link>
     </div>
   );
 }

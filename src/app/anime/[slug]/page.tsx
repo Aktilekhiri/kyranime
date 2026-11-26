@@ -168,7 +168,7 @@ export default async function AnimePage({
                 : t.status_completed}
             </span>
             {title.genres.map((g) => (
-              <Link
+              <Link prefetch={false}
                 key={g}
                 href={`/catalog?genre=${encodeURIComponent(genreKey(g))}`}
                 className="rounded-md border border-ink-300 px-2 py-1 text-snow-dim hover:border-snow hover:text-snow"
@@ -203,7 +203,7 @@ export default async function AnimePage({
 
           <div className="flex flex-wrap gap-3">
             {first && (
-              <Link
+              <Link prefetch={false}
                 href={episodeHref(title.slug, first)}
                 className="btn-primary"
               >
@@ -251,7 +251,7 @@ export default async function AnimePage({
                 aria-label={t.dubbedBy}
               >
                 {dubs.map((d) => (
-                  <Link
+                  <Link prefetch={false}
                     key={d.id}
                     href={`/anime/${title.slug}?dub=${d.id}`}
                     scroll={false}
@@ -284,7 +284,7 @@ export default async function AnimePage({
               const epName = pick(ep, "name", locale);
               return (
                 <li key={ep.id}>
-                  <Link
+                  <Link prefetch={false}
                     href={episodeHref(title.slug, ep)}
                     className="card group flex items-center gap-4 px-4 py-3 transition hover:border-neon"
                   >
@@ -361,7 +361,7 @@ export default async function AnimePage({
               </form>
             ) : (
               <p className="card p-4 text-sm text-snow-dim">
-                <Link
+                <Link prefetch={false}
                   href="/login"
                   className="text-neon underline underline-offset-2"
                 >

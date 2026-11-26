@@ -161,12 +161,12 @@ export function EpisodeFrame({ embedSrc, src, title, episodeId, startAt, canSave
       )}
 
       {prevHref && (
-        <Link href={prevHref} aria-label={labels.prev} title={labels.prev} className={`${round} left-2 top-1/2 -translate-y-1/2`}>
+        <Link prefetch={false} href={prevHref} aria-label={labels.prev} title={labels.prev} className={`${round} left-2 top-1/2 -translate-y-1/2`}>
           ‹
         </Link>
       )}
       {nextHref && (
-        <Link href={nextHref} aria-label={labels.next} title={labels.next} className={`${round} right-2 top-1/2 -translate-y-1/2`}>
+        <Link prefetch={false} href={nextHref} aria-label={labels.next} title={labels.next} className={`${round} right-2 top-1/2 -translate-y-1/2`}>
           ›
         </Link>
       )}

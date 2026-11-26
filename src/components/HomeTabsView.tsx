@@ -47,7 +47,7 @@ export function HomeTabsView({ lists, labels, initial, empty }: { lists: Record<
         <ul className="grid gap-x-8 gap-y-5 md:grid-cols-2">
           {list.map((x) => (
             <li key={x.id}>
-              <Link href={`/anime/${x.slug}`} className="group flex gap-4">
+              <Link prefetch={false} href={`/anime/${x.slug}`} className="group flex gap-4">
                 <div className="relative aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-xl border border-ink-200 bg-ink-100 sm:w-28">
                   {x.poster ? (
                     <Image src={x.poster} alt={x.name} fill sizes="112px" className="object-cover" />

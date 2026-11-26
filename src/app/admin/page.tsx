@@ -47,7 +47,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </p>
       )}
 
-      <Link href="/admin/post" className="btn-ghost inline-flex">✈ Пост в канал</Link>
+      <Link prefetch={false} href="/admin/post" className="btn-ghost inline-flex">✈ Пост в канал</Link>
 
       <section className="space-y-4">
         <h2 className="text-xl font-bold">Тайтлы</h2>
@@ -57,7 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <ul className="space-y-2">
             {titles.map((t) => (
               <li key={t.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/admin/title/${t.id}`}
                   className="card flex items-center justify-between gap-3 px-4 py-3 transition hover:border-neon"
                 >

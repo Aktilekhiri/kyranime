@@ -25,7 +25,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <h1 className="max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{t.heroTitle}</h1>
         <p className="mt-4 max-w-xl text-snow-dim">{t.heroText}</p>
         {titles[0] && (
-          <Link href={`/anime/${titles[0].slug}`} className="btn-primary mt-8">
+          <Link prefetch={false} href={`/anime/${titles[0].slug}`} className="btn-primary mt-8">
             {t.watch}
           </Link>
         )}
@@ -38,7 +38,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <h2 className="mb-4 text-xl font-bold">{t.latestEpisodes}</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {latest.map((e) => (
-              <Link key={e.id} href={episodeHref(e.slug, e)} className="group block">
+              <Link prefetch={false} key={e.id} href={episodeHref(e.slug, e)} className="group block">
                 <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-ink-200 bg-ink-100 text-sm font-semibold text-white group-hover:border-neon">
                   {e.poster_url && (
                     <Image src={e.poster_url} alt="" fill sizes="(max-width: 640px) 45vw, 180px" className="object-cover" />
@@ -60,7 +60,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <h2 className="mb-4 text-xl font-bold">{t.continueWatching}</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {resume.map(({ title, episode }) => (
-              <Link
+              <Link prefetch={false}
                 key={episode.id}
                 href={episodeHref(title.slug, episode)}
                 className="group block"

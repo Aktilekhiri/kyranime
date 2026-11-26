@@ -52,7 +52,7 @@ export default async function EditTitlePage({
 
   return (
     <div className="space-y-8">
-      <Link href="/admin" className="text-sm text-snow-dim hover:text-snow">
+      <Link prefetch={false} href="/admin" className="text-sm text-snow-dim hover:text-snow">
         ← Админка
       </Link>
       <h1 className="text-2xl font-bold">
@@ -176,7 +176,7 @@ export default async function EditTitlePage({
                   .filter((e) => e.dub_id === d.id)
                   .map((ep) => (
                     <li key={ep.id}>
-                      <Link
+                      <Link prefetch={false}
                         href={`/admin/episode/${ep.id}`}
                         className="card flex items-center justify-between gap-3 px-4 py-3 transition hover:border-neon"
                       >
@@ -195,7 +195,7 @@ export default async function EditTitlePage({
                     </li>
                   ))}
               </ul>
-              <Link href="/admin#new-episode" className="btn-ghost mt-3">
+              <Link prefetch={false} href="/admin#new-episode" className="btn-ghost mt-3">
                 + Новая серия
               </Link>
             </div>

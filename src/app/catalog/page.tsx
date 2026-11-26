@@ -105,18 +105,18 @@ export default async function CatalogPage({
         </div>
         <div className="col-span-2 flex gap-2 sm:col-span-1">
           <button type="submit" className="btn-primary flex-1">{t.applyFilters}</button>
-          <Link href="/catalog" className="btn-ghost">{t.resetFilters}</Link>
+          <Link prefetch={false} href="/catalog" className="btn-ghost">{t.resetFilters}</Link>
         </div>
       </form>
 
       {genres.length > 0 && (
         // На телефоне жанры прокручиваются вбок одной строкой
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          <Link href={keep("")} className={chip(!activeKey)}>
+          <Link prefetch={false} href={keep("")} className={chip(!activeKey)}>
             {t.allGenres}
           </Link>
           {genres.map(([key, label]) => (
-            <Link key={key} href={keep(key)} className={chip(key === activeKey)}>
+            <Link prefetch={false} key={key} href={keep(key)} className={chip(key === activeKey)}>
               {label}
             </Link>
           ))}

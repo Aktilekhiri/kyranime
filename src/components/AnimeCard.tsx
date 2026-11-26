@@ -7,7 +7,7 @@ export function AnimeCard({ title, locale }: { title: Title; locale: Locale }) {
   const name = pick(title, "title", locale);
 
   return (
-    <Link href={`/anime/${title.slug}`} className="group block">
+    <Link prefetch={false} href={`/anime/${title.slug}`} className="group block">
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-ink-200 bg-ink-100">
         {title.poster_url ? (
           <Image

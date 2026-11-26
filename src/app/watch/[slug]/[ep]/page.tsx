@@ -118,7 +118,7 @@ export default async function WatchPage({
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
       <div className="min-w-0 space-y-6">
         <div className="text-sm">
-          <Link
+          <Link prefetch={false}
             href={`/anime/${title.slug}`}
             className="text-snow-dim hover:text-snow"
           >
@@ -140,7 +140,7 @@ export default async function WatchPage({
             <p className="text-sm text-snow-dim">{t.dubbedBy}:</p>
             <div className="flex flex-wrap gap-2">
               {versions.map(({ dub, episode: e }) => (
-                <Link
+                <Link prefetch={false}
                   key={dub.id}
                   href={href(e)}
                   replace
@@ -182,12 +182,12 @@ export default async function WatchPage({
 
         <div className="flex flex-wrap gap-3">
           {prev && (
-            <Link href={href(prev)} className="btn-ghost">
+            <Link prefetch={false} href={href(prev)} className="btn-ghost">
               ← {t.prevEpisode}
             </Link>
           )}
           {next && (
-            <Link href={href(next)} className="btn-primary">
+            <Link prefetch={false} href={href(next)} className="btn-primary">
               {t.nextEpisode} →
             </Link>
           )}
@@ -197,7 +197,7 @@ export default async function WatchPage({
           <h2 className="mb-3 text-lg font-bold">{t.episodes}</h2>
           <div className="flex flex-wrap gap-2">
             {episodes.map((e) => (
-              <Link
+              <Link prefetch={false}
                 key={e.id}
                 href={href(e)}
                 aria-current={e.id === episode.id ? "page" : undefined}

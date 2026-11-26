@@ -43,7 +43,7 @@ export default async function ProfilePage() {
         </div>
         <div className="ml-auto flex flex-wrap justify-end gap-2">
           {isAdminEmail(user.email) && (
-            <Link href="/admin" className="btn-ghost">
+            <Link prefetch={false} href="/admin" className="btn-ghost">
               {t.admin}
             </Link>
           )}
@@ -93,7 +93,7 @@ export default async function ProfilePage() {
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {resume.map(({ title, episode }) => (
-              <Link
+              <Link prefetch={false}
                 key={episode.id}
                 href={episodeHref(title.slug, episode)}
                 className="card p-3 text-sm transition hover:border-neon"
@@ -119,7 +119,7 @@ export default async function ProfilePage() {
             {myComments.map((c) => (
               <li key={c.id} className="card p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <Link href={`/anime/${encodeURIComponent(c.slug)}`} className="font-semibold text-neon hover:underline">
+                  <Link prefetch={false} href={`/anime/${encodeURIComponent(c.slug)}`} className="font-semibold text-neon hover:underline">
                     {pick({ title_ky: c.title_ky, title_ru: c.title_ru }, "title", locale)}
                     {c.number !== null ? ` · ${c.number} ${t.episode}` : ""}
                   </Link>
@@ -206,7 +206,7 @@ export default async function ProfilePage() {
         )}
       </section>
 
-      <Link href="/list" className="btn-ghost inline-flex">{t.myLists} →</Link>
+      <Link prefetch={false} href="/list" className="btn-ghost inline-flex">{t.myLists} →</Link>
 
       <section>
         <h2 className="mb-4 text-xl font-bold">{t.favorites}</h2>

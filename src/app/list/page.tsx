@@ -55,7 +55,7 @@ export default async function ListPage() {
               const name = pick(h.title, "title", locale);
               return (
                 <li key={h.episode.id}>
-                  <Link href={`/watch/${h.title.slug}/${h.episode.season}-${h.episode.number}`} className="group flex items-center gap-4">
+                  <Link prefetch={false} href={`/watch/${h.title.slug}/${h.episode.season}-${h.episode.number}`} className="group flex items-center gap-4">
                     <div className="relative aspect-[2/3] w-16 shrink-0 overflow-hidden rounded-lg border border-ink-200 bg-ink-100">
                       {h.title.poster_url && <Image src={h.title.poster_url} alt={name} fill sizes="64px" className="object-cover" />}
                     </div>

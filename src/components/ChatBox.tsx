@@ -169,7 +169,7 @@ export function ChatBox({ room, initial, viewerId, isAdmin, labels, heightClass 
             <div key={m.id} className="text-sm">
               <div className="flex items-center gap-2">
                 <Avatar url={who?.avatar_url} name={name} size={22} />
-                <Link
+                <Link prefetch={false}
                   href={`/u/${encodeURIComponent(name)}`}
                   className={`font-semibold hover:underline ${m.user_id === viewerId ? "text-neon" : ""}`}
                 >
@@ -213,7 +213,7 @@ export function ChatBox({ room, initial, viewerId, isAdmin, labels, heightClass 
         </form>
       ) : (
         <p className="border-t border-ink-200 p-3 text-sm text-snow-dim">
-          <Link href="/login" className="text-neon underline underline-offset-2">
+          <Link prefetch={false} href="/login" className="text-neon underline underline-offset-2">
             {labels.login}
           </Link>
         </p>

@@ -52,7 +52,7 @@ export function Comments({ heading, comments, titleId, slug, episode, viewerId, 
         <div className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2 font-semibold">
             <Avatar url={c.avatar_url} name={c.username} size={28} />
-            <Link href={`/u/${encodeURIComponent(c.username)}`} className="truncate hover:underline">
+            <Link prefetch={false} href={`/u/${encodeURIComponent(c.username)}`} className="truncate hover:underline">
               {c.username}
             </Link>
             {counts && (
@@ -228,7 +228,7 @@ export function Comments({ heading, comments, titleId, slug, episode, viewerId, 
         </form>
       ) : (
         <p className="card p-4 text-sm text-snow-dim">
-          <Link href="/login" className="text-neon underline underline-offset-2">
+          <Link prefetch={false} href="/login" className="text-neon underline underline-offset-2">
             {t.loginToReview}
           </Link>
         </p>
@@ -237,7 +237,7 @@ export function Comments({ heading, comments, titleId, slug, episode, viewerId, 
       {basePath && comments.length > 1 && (
         <div className="flex gap-2 text-xs">
           {(["new", "old", "top"] as const).map((k) => (
-            <Link
+            <Link prefetch={false}
               key={k}
               href={`${basePath}${basePath.includes("?") ? "&" : "?"}csort=${k}`}
               scroll={false}

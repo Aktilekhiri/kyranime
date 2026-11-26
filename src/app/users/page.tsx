@@ -23,7 +23,7 @@ export default async function UsersPage() {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {users.map((u) => (
           <li key={u.id}>
-            <Link href={`/u/${encodeURIComponent(u.username)}`} className="card flex items-center gap-3 p-3 hover:border-neon">
+            <Link prefetch={false} href={`/u/${encodeURIComponent(u.username)}`} className="card flex items-center gap-3 p-3 hover:border-neon">
               <Avatar url={u.avatar_url} name={u.username} size={44} />
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{u.username}</span>

@@ -18,7 +18,7 @@ export default async function AdminPostPage() {
     .limit(100);
   return (
     <div className="mx-auto max-w-xl space-y-5">
-      <Link href="/admin" className="text-sm text-snow-dim hover:text-snow">← Админка</Link>
+      <Link prefetch={false} href="/admin" className="text-sm text-snow-dim hover:text-snow">← Админка</Link>
       <h1 className="text-2xl font-bold">Пост в канал</h1>
       <ChannelPostForm titles={data ?? []} />
     </div>

@@ -35,7 +35,7 @@ export default async function LoginPage({
         />
       )}
       <p className="text-center text-sm text-snow-dim">
-        <Link
+        <Link prefetch={false}
           href={isRegister ? `/login?next=${encodeURIComponent(next)}` : `/login?mode=register&next=${encodeURIComponent(next)}`}
           className="underline underline-offset-2 hover:text-snow"
         >

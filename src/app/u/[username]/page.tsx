@@ -51,7 +51,7 @@ export default async function PublicProfilePage({ params }: Params) {
             {comments.map((c) => (
               <li key={c.id} className="card p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <Link href={`/anime/${encodeURIComponent(c.slug)}`} className="font-semibold text-neon hover:underline">
+                  <Link prefetch={false} href={`/anime/${encodeURIComponent(c.slug)}`} className="font-semibold text-neon hover:underline">
                     {pick({ title_ky: c.title_ky, title_ru: c.title_ru }, "title", locale)}
                     {c.number !== null ? ` · ${c.number} ${t.episode}` : ""}
                   </Link>
