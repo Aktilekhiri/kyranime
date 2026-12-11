@@ -1,14 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { BottomNav } from "@/components/BottomNav";
-import { FlashError } from "@/components/FlashError";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { cookies } from "next/headers";
-import { getDict, getLocale } from "@/lib/i18n";
-import { getViewer, isSupabaseConfigured } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
-import { getTheme } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,38 +12,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0a0a0a" };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await getLocale();
-  const t = getDict(locale);
-  const theme = await getTheme();
-  let flash = "";
-  try {
-    flash = decodeURIComponent((await cookies()).get("flash")?.value ?? "");
-  } catch {}
-  const user = isSupabaseConfigured() ? await getViewer() : null;
+// Корневой layout не читает cookie: иначе ни одна страница не кэшировалась бы.
+// Тему и язык из cookie ставит этот скрипт до отрисовки, поэтому мигания нет.
+const PREFS_SCRIPT =
+  "try{var d=document.documentElement,c=document.cookie,t=c.match(/(?:^|; )theme=(dark|light|blue)(?:;|$)/),l=c.match(/(?:^|; )locale=(ky|ru)(?:;|$)/);if(t)d.dataset.theme=t[1];if(l)d.lang=l[1]}catch(e){}";
 
-  const bottomItems = [
-    { href: "/", label: t.home, icon: "home" as const },
-    { href: "/catalog", label: t.catalog, icon: "grid" as const },
-    // Список есть только у вошедшего; гостю этот пункт не нужен (иначе два пункта вели бы на /login)
-    ...(user ? [{ href: "/list", label: t.myList, icon: "list" as const }] : []),
-    { href: "/chat", label: t.chat, icon: "chat" as const },
-    // Не вошёл: кнопка ведёт ко входу
-    { href: user ? "/profile" : "/login", label: user ? t.profile : t.login, icon: "user" as const },
-  ];
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={locale === "ky" ? "ky" : "ru"} data-theme={theme}>
-      <body className="flex min-h-screen flex-col">
-        <FlashError message={flash} />
-        <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">{children}</main>
-        {/* pb-20: чтобы нижняя панель телефона не закрывала подвал */}
-        <div className="pb-20 md:pb-0">
-          <Footer />
-        </div>
-        <BottomNav items={bottomItems} />
-      </body>
+    <html lang="ky" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );
 }

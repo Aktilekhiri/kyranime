@@ -11,6 +11,8 @@ export async function Header() {
   const t = getDict(locale);
   const user = isSupabaseConfigured() ? await getViewer() : null;
 
+  const themeLabels = { theme: t.theme, dark: t.themeDark, light: t.themeLight, blue: t.themeBlue };
+
   const links = [
     { href: "/", label: t.home },
     { href: "/catalog", label: t.catalog },
@@ -38,11 +40,11 @@ export async function Header() {
             <input id="q" name="q" type="search" placeholder={t.searchPlaceholder} className="input" />
           </form>
           {/* На телефоне кружки тем рядом с поиском, на ПК справа в шапке */}
-          <ThemeSwitch className="flex md:hidden" />
+          <ThemeSwitch labels={themeLabels} className="flex md:hidden" />
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <ThemeSwitch className="hidden md:flex" />
+          <ThemeSwitch labels={themeLabels} className="hidden md:flex" />
           <LangSwitch current={locale} />
           {user ? (
             <form action={signOut} className="hidden md:block">

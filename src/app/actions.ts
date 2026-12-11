@@ -1,7 +1,7 @@
 "use server";
 
 import { createHash } from "node:crypto";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath as nextRevalidatePath, revalidateTag } from "next/cache";
 import { CHAT_ROOM_RE, REACTIONS, safeAspect } from "@/lib/social";
 import type { ChatMessage } from "@/lib/types";
 import { cookies, headers } from "next/headers";
@@ -10,7 +10,6 @@ import { getDict, getLocale } from "@/lib/i18n";
 import { randomBytes } from "node:crypto";
 import { createAdminClient, telegramAuthConfigured } from "@/lib/supabase/admin";
 import { announceNewEpisode, announceNewTitle, notifySubscribers, postCustomToChannel } from "@/lib/telegram";
-import { THEMES, type Theme } from "@/lib/theme";
 import { createClient, getUser, isAdminEmail } from "@/lib/supabase/server";
 
 /** Показывает пользователю короткое сообщение об ошибке (баннер вверху страницы). */
@@ -44,17 +43,27 @@ export async function setLocale(locale: string, returnTo: string) {
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
   });
-  redirect(safePath(returnTo));
+  redirect(safePath(await backTo(returnTo)));
 }
 
-export async function setTheme(theme: Theme, returnTo: string) {
-  const store = await cookies();
-  store.set("theme", THEMES.includes(theme) ? theme : "dark", {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
-  redirect(safePath(returnTo));
+/** Обновляет страницу и её гостевые копии (/g/ky/..., /g/ru/...), если они есть. */
+function revalidatePath(path: string, type?: "layout" | "page") {
+  nextRevalidatePath(path, type);
+  if (!/^\/(?:$|anime|watch|catalog|schedule|top)/.test(path)) return;
+  const rest = path === "/" ? "" : path;
+  if (path.includes("[") || type === "layout") nextRevalidatePath(`/g/[locale]${rest}`, type);
+  else for (const l of ["ky", "ru"]) nextRevalidatePath(`/g/${l}${rest}`);
+}
+
+/** Куда вернуться после смены языка: путь со страницы или (на гостевой копии, где адреса нет) из Referer. */
+async function backTo(returnTo: string): Promise<string> {
+  if (returnTo) return returnTo;
+  try {
+    const url = new URL((await headers()).get("referer") ?? "");
+    return url.pathname + url.search;
+  } catch {
+    return "/";
+  }
 }
 
 /** Разрешаем только внутренние пути, чтобы не было открытого редиректа. */

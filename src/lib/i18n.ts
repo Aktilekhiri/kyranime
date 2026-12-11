@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { guestLocale } from "./guest";
 
 export type Locale = "ky" | "ru";
 
@@ -348,6 +349,8 @@ export type DictKey = keyof (typeof dict)["ky"];
 export type Dict = Record<DictKey, string>;
 
 export async function getLocale(): Promise<Locale> {
+  const guest = guestLocale();
+  if (guest) return guest;
   const store = await cookies();
   const value = store.get("locale")?.value;
   return value === "ru" || value === "ky" ? value : DEFAULT_LOCALE;

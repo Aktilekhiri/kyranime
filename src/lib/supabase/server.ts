@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { cache } from "react";
+import { guestLocale } from "@/lib/guest";
 
 export function isSupabaseConfigured(): boolean {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -30,6 +31,7 @@ export async function createClient() {
 
 // cache(): в рамках одного запроса пользователь запрашивается у Supabase только раз
 export const getUser = cache(async () => {
+  if (guestLocale()) return null;
   const supabase = await createClient();
   if (!supabase) return null;
   const { data } = await supabase.auth.getUser();
@@ -41,6 +43,7 @@ export type Viewer = { id: string; email: string | null };
 // Для показа интерфейса (шапка, избранное, прогресс). getClaims проверяет подпись токена
 // на месте, без сетевого запроса к Supabase. Для изменения данных и админки остаётся getUser().
 export const getViewer = cache(async (): Promise<Viewer | null> => {
+  if (guestLocale()) return null;
   const supabase = await createClient();
   if (!supabase) return null;
   const { data } = await supabase.auth.getClaims();

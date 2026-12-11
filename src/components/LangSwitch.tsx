@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 // Переключатель языка: серверная форма, кладёт cookie и возвращает на ту же страницу.
 export async function LangSwitch({ current }: { current: Locale }) {
   const h = await headers();
-  const returnTo = h.get("x-pathname") ?? "/";
+  const returnTo = h.get("x-pathname") ?? "";
 
   return (
     <div className="flex overflow-hidden rounded-lg border border-ink-300 text-xs font-semibold">

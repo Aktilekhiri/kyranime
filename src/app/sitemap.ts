@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { listTitles } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+// Карта сайта меняется редко: собираем раз в час, а не на каждый запрос бота
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
