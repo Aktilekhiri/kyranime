@@ -8,6 +8,7 @@ import { AnimeCard } from "@/components/AnimeCard";
 import { setTelegramNotify, unlinkTelegram } from "@/app/actions";
 import { TelegramLinkButton } from "@/components/TelegramLinkButton";
 import { telegramAuthConfigured } from "@/lib/supabase/admin";
+import { CountUp } from "@/components/CountUp";
 import { listContinueWatching, listFavorites, getWatchStats, listMyComments } from "@/lib/data";
 import { getDict, getLocale, pick } from "@/lib/i18n";
 import { createClient, getUser, isAdminEmail } from "@/lib/supabase/server";
@@ -189,12 +190,14 @@ export default async function ProfilePage() {
         <h2 className="mb-4 text-xl font-bold">{t.statsTitle}</h2>
         <dl className="grid grid-cols-3 gap-3">
           {[
-            [stats.episodes, t.statEpisodes],
-            [stats.titles, t.statTitles],
-            [`≈${stats.hours}`, t.statHours],
-          ].map(([value, label]) => (
-            <div key={label} className="rounded-xl border border-ink-200 bg-ink-100 p-4 text-center">
-              <dd className="text-2xl font-black">{value}</dd>
+            [stats.episodes, "", t.statEpisodes],
+            [stats.titles, "", t.statTitles],
+            [stats.hours, "≈", t.statHours],
+          ].map(([value, prefix, label]) => (
+            <div key={label as string} className="rounded-xl border border-ink-200 bg-ink-100 p-4 text-center">
+              <dd className="text-2xl font-black">
+                <CountUp value={value as number} prefix={prefix as string} />
+              </dd>
               <dt className="mt-1 text-xs text-snow-dim">{label}</dt>
             </div>
           ))}

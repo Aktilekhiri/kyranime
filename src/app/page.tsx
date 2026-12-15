@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { TelegramBanner } from "@/components/TelegramBanner";
 import { QuickLinks } from "@/components/QuickLinks";
+import { Magnetic } from "@/components/Magnetic";
+import { Spotlight } from "@/components/Spotlight";
 import { HomeTabs, TABS, type Tab } from "@/components/HomeTabs";
 import { listContinueWatching, listEpisodeStats, listLatestEpisodes, listRatings, listTitles } from "@/lib/data";
 import { getDict, getLocale, pick } from "@/lib/i18n";
@@ -20,16 +22,20 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="space-y-12">
-      <section className="rounded-2xl border border-ink-200 bg-gradient-to-br from-ink-100 to-ink px-6 py-12 sm:px-10 sm:py-16">
+      <Spotlight className="rounded-2xl border border-ink-200 bg-gradient-to-br from-ink-100 to-ink px-6 py-12 sm:px-10 sm:py-16">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-neon">{t.tagline}</p>
         <h1 className="max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{t.heroTitle}</h1>
         <p className="mt-4 max-w-xl text-snow-dim">{t.heroText}</p>
         {titles[0] && (
-          <Link prefetch={false} href={`/anime/${titles[0].slug}`} className="btn-primary mt-8">
-            {t.watch}
-          </Link>
+          <div className="mt-8">
+            <Magnetic>
+              <Link prefetch={false} href={`/anime/${titles[0].slug}`} className="btn-primary">
+                {t.watch}
+              </Link>
+            </Magnetic>
+          </div>
         )}
-      </section>
+      </Spotlight>
 
       <QuickLinks t={t} />
 

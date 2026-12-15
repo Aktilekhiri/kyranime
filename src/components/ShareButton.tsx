@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+/** Иконка; подпись выезжает при наведении (на телефоне видна всегда) и после копирования. */
 export function ShareButton({ title, label, copied }: { title: string; label: string; copied: string }) {
   const [done, setDone] = useState(false);
   async function share() {
@@ -21,8 +22,15 @@ export function ShareButton({ title, label, copied }: { title: string; label: st
     } catch {}
   }
   return (
-    <button type="button" onClick={share} className="btn-ghost">
-      {done ? `✓ ${copied}` : `↗ ${label}`}
+    <button type="button" onClick={share} className="btn-ghost group !gap-0" aria-label={label}>
+      <span aria-hidden>{done ? "✓" : "↗"}</span>
+      <span
+        className={`grid transition-[grid-template-columns] duration-300 ease-out [@media(hover:none)]:grid-cols-[1fr] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] ${done ? "grid-cols-[1fr]" : "grid-cols-[0fr]"}`}
+      >
+        <span className="min-w-0 overflow-hidden whitespace-nowrap">
+          <span className="pl-2">{done ? copied : label}</span>
+        </span>
+      </span>
     </button>
   );
 }

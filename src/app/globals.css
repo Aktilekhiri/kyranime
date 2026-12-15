@@ -64,10 +64,10 @@
   /* Акцентный цвет — только для главных действий (10% палитры).
      text-ink на акценте читается во всех темах (чёрный, белый, тёмно-синий). */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-neon px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-neon-dark disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-neon px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-neon-dark active:scale-[.97] disabled:opacity-50;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-300 px-4 py-2 text-sm font-medium text-snow transition hover:border-snow;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-300 px-4 py-2 text-sm font-medium text-snow transition hover:border-snow active:scale-[.97];
   }
   .input {
     @apply w-full rounded-lg border border-ink-300 bg-ink-50 px-3 py-2.5 text-sm text-snow placeholder:text-snow-dim focus:border-neon focus:outline-none;
@@ -114,4 +114,39 @@
 }
 .header-flag .brand {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ───────── Анимации ─────────
+   Всё на переходах (transition): их можно прервать на полпути, и они плавно
+   развернутся с текущего места. Ключевые кадры — только для появления панели. */
+@keyframes slide-from-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slide-from-left { from { opacity: 0; transform: translateX(-28px); } }
+.slide-r { animation: slide-from-right 0.22s ease-out both; }
+.slide-l { animation: slide-from-left 0.22s ease-out both; }
+
+/* Подсветка за курсором (только мышь): позиция в --mx/--my задаёт компонент Spotlight */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--neon) / 0.16), transparent 70%);
+}
+@media (hover: hover) {
+  .spot:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

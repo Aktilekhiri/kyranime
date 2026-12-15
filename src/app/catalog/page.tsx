@@ -2,6 +2,8 @@ import { genreKey, genreLabel } from "@/lib/genres";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimeCard } from "@/components/AnimeCard";
+import { CatalogGrid, type SortKey } from "@/components/CatalogGrid";
+import { CountUp } from "@/components/CountUp";
 import { QuickLinks } from "@/components/QuickLinks";
 import { listAllDubs, listRatings, listTitles } from "@/lib/data";
 import { getDict, getLocale, pick } from "@/lib/i18n";
@@ -36,22 +38,28 @@ export default async function CatalogPage({
     .filter((x) => !status || x.status === status)
     .filter((x) => !year || String(x.year) === year)
     .filter((x) => !dubTitleIds || dubTitleIds.has(x.id));
-  if (sort === "rating") titles.sort((a, b) => (ratings.get(b.id)?.avg ?? 0) - (ratings.get(a.id)?.avg ?? 0));
-  else if (sort === "name") titles.sort((a, b) => pick(a, "title", locale).localeCompare(pick(b, "title", locale)));
-  else if (sort === "year") titles.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+  // Четыре порядка считаем сразу: переключение сортировки происходит в браузере и анимируется
+  const ids = (list: typeof titles) => list.map((x) => x.id);
+  const orders = {
+    new: ids(titles),
+    rating: ids([...titles].sort((a, b) => (ratings.get(b.id)?.avg ?? 0) - (ratings.get(a.id)?.avg ?? 0))),
+    name: ids([...titles].sort((a, b) => pick(a, "title", locale).localeCompare(pick(b, "title", locale)))),
+    year: ids([...titles].sort((a, b) => (b.year ?? 0) - (a.year ?? 0))),
+  };
+  const sortKey: SortKey = sort in orders ? (sort as SortKey) : "new";
   const keep = (g: string) => {
     const q = new URLSearchParams();
     if (g) q.set("genre", g);
     if (status) q.set("status", status);
     if (year) q.set("year", year);
     if (dub) q.set("dub", dub);
-    if (sort !== "new") q.set("sort", sort);
+    if (sortKey !== "new") q.set("sort", sortKey);
     const str = q.toString();
     return str ? `/catalog?${str}` : "/catalog";
   };
 
   const chip = (active: boolean) =>
-    `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${
+    `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition active:scale-95 ${
       active ? "border-neon bg-neon text-ink" : "border-ink-300 text-snow-dim hover:border-snow hover:text-snow"
     }`;
 
@@ -60,14 +68,15 @@ export default async function CatalogPage({
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-2xl font-bold">{t.catalog}</h1>
         <p className="text-sm text-snow-dim">
-          {titles.length} {t.catalogCount}
+          <CountUp value={titles.length} /> {t.catalogCount}
         </p>
       </div>
 
       <QuickLinks t={t} />
 
-      <form action="/catalog" className="grid grid-cols-2 items-end gap-3 sm:grid-cols-5">
+      <form action="/catalog" className="grid grid-cols-2 items-end gap-3 sm:grid-cols-4">
         {genre && <input type="hidden" name="genre" value={genre} />}
+        <input type="hidden" id="f-sort" name="sort" defaultValue={sortKey} />
         <div>
           <label htmlFor="f-status" className="label">{t.filterStatus}</label>
           <select id="f-status" name="status" defaultValue={status ?? ""} className="input">
@@ -94,15 +103,6 @@ export default async function CatalogPage({
             ))}
           </select>
         </div>
-        <div>
-          <label htmlFor="f-sort" className="label">{t.sortBy}</label>
-          <select id="f-sort" name="sort" defaultValue={sort} className="input">
-            <option value="new">{t.sortNew}</option>
-            <option value="rating">{t.sortRating}</option>
-            <option value="name">{t.sortName}</option>
-            <option value="year">{t.sortYear}</option>
-          </select>
-        </div>
         <div className="col-span-2 flex gap-2 sm:col-span-1">
           <button type="submit" className="btn-primary flex-1">{t.applyFilters}</button>
           <Link prefetch={false} href="/catalog" className="btn-ghost">{t.resetFilters}</Link>
@@ -126,11 +126,17 @@ export default async function CatalogPage({
       {titles.length === 0 ? (
         <p className="text-snow-dim">{t.nothingYet}</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {titles.map((title) => (
-            <AnimeCard key={title.id} title={title} locale={locale} />
-          ))}
-        </div>
+        <CatalogGrid
+          items={titles.map((title) => ({ id: title.id, node: <AnimeCard title={title} locale={locale} /> }))}
+          orders={orders}
+          initial={sortKey}
+          sorts={[
+            { key: "new", label: t.sortNew },
+            { key: "rating", label: t.sortRating },
+            { key: "name", label: t.sortName },
+            { key: "year", label: t.sortYear },
+          ]}
+        />
       )}
     </div>
   );

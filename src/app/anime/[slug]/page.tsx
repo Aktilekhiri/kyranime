@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { setListStatus, submitReview, toggleFavorite } from "@/app/actions";
+import { setListStatus, submitReview } from "@/app/actions";
 import { AnimeCard } from "@/components/AnimeCard";
 import { Comments } from "@/components/Comments";
+import { ExpandText } from "@/components/ExpandText";
+import { FavoriteButton } from "@/components/FavoriteButton";
+import { Magnetic } from "@/components/Magnetic";
 import { ShareButton } from "@/components/ShareButton";
 import {
   countCommentsByUsers,
@@ -178,9 +181,7 @@ export default async function AnimePage({
             ))}
           </div>
 
-          <p className="max-w-3xl text-snow-dim">
-            {pick(title, "description", locale)}
-          </p>
+          <ExpandText className="max-w-3xl text-snow-dim" text={pick(title, "description", locale)} more={t.readMore} less={t.readLess} />
           {formatReleaseDays(title.release_days, locale) && (
             <p className="text-sm">
               <span className="text-snow-dim">{t.releaseDays}:</span>{" "}
@@ -203,21 +204,13 @@ export default async function AnimePage({
 
           <div className="flex flex-wrap gap-3">
             {first && (
-              <Link prefetch={false}
-                href={episodeHref(title.slug, first)}
-                className="btn-primary"
-              >
-                ▶ {t.watch}
-              </Link>
+              <Magnetic>
+                <Link prefetch={false} href={episodeHref(title.slug, first)} className="btn-primary">
+                  ▶ {t.watch}
+                </Link>
+              </Magnetic>
             )}
-            <form action={toggleFavorite}>
-              <input type="hidden" name="title_id" value={title.id} />
-              <input type="hidden" name="slug" value={title.slug} />
-              <input type="hidden" name="active" value={favorite ? "1" : "0"} />
-              <button type="submit" className="btn-ghost">
-                {favorite ? `✓ ${t.removeFavorite}` : `+ ${t.addFavorite}`}
-              </button>
-            </form>
+            <FavoriteButton titleId={title.id} slug={title.slug} active={favorite} addLabel={t.addFavorite} removeLabel={t.removeFavorite} />
             {user && (
               <form action={setListStatus} className="flex items-center gap-2">
                 <input type="hidden" name="title_id" value={title.id} />
