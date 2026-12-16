@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { TabBar, useSlideClass } from "./TabBar";
 
 export type TabRow = {
   id: string;
@@ -21,30 +22,16 @@ const ORDER: TabKey[] = ["latest", "ongoing", "announce", "movies", "completed"]
 export function HomeTabsView({ lists, labels, initial, empty }: { lists: Record<TabKey, TabRow[]>; labels: Record<TabKey, string>; initial: TabKey; empty: string }) {
   const [tab, setTab] = useState<TabKey>(initial);
   const list = lists[tab];
+  const slide = useSlideClass(ORDER, tab);
 
   return (
     <section className="space-y-4">
-      <div role="tablist" className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        {ORDER.map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={k === tab}
-            onClick={() => setTab(k)}
-            className={`shrink-0 border-b-2 px-4 py-2.5 text-base font-semibold transition ${
-              k === tab ? "border-neon text-snow" : "border-transparent text-snow-dim hover:text-snow"
-            }`}
-          >
-            {labels[k]}
-          </button>
-        ))}
-      </div>
+      <TabBar items={ORDER.map((k) => ({ key: k, label: labels[k] }))} active={tab} onChange={(k) => setTab(k as TabKey)} />
 
       {list.length === 0 ? (
         <p className="text-snow-dim">{empty}</p>
       ) : (
-        <ul className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+        <ul key={tab} className={`grid gap-x-8 gap-y-5 md:grid-cols-2 ${slide}`}>
           {list.map((x) => (
             <li key={x.id}>
               <Link prefetch={false} href={`/anime/${x.slug}`} className="group flex gap-4">

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AnimeCard } from "@/components/AnimeCard";
-import { Tabs } from "@/components/Tabs";
+import { ListBoard } from "@/components/ListBoard";
 import { LIST_STATUSES, listHistory, listMyLists } from "@/lib/data";
 import { getDict, getLocale, pick } from "@/lib/i18n";
 import { getUser } from "@/lib/supabase/server";
@@ -26,28 +26,8 @@ export default async function ListPage() {
     dropped: t.listDropped,
   };
 
-  const tabs = [
-    ...LIST_STATUSES.map((key) => ({
-      key,
-      label: names[key],
-      count: lists[key].length,
-      panel:
-        lists[key].length === 0 ? (
-          <p className="text-snow-dim">{t.listEmpty}</p>
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {lists[key].map((title) => (
-              <AnimeCard key={title.id} title={title} locale={locale} />
-            ))}
-          </div>
-        ),
-    })),
-    {
-      key: "history",
-      label: t.history,
-      count: 0,
-      panel:
-        history.length === 0 ? (
+  const historyNode =
+    history.length === 0 ? (
           <p className="text-snow-dim">{t.historyEmpty}</p>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
@@ -71,14 +51,21 @@ export default async function ListPage() {
               );
             })}
           </ul>
-        ),
-    },
-  ];
+        );
+
+  const cards: Record<string, React.ReactNode> = {};
+  for (const key of LIST_STATUSES) for (const title of lists[key]) cards[title.id] = <AnimeCard title={title} locale={locale} />;
 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t.myList}</h1>
-      <Tabs tabs={tabs} />
+      <ListBoard
+        statuses={LIST_STATUSES.map((key) => ({ key, label: names[key] }))}
+        initial={Object.fromEntries(LIST_STATUSES.map((key) => [key, lists[key].map((x) => ({ id: x.id, slug: x.slug }))]))}
+        cards={cards}
+        history={historyNode}
+        texts={{ empty: t.listEmpty, hint: t.dragHint, history: t.history, movedTo: t.movedTo, removed: t.removedFromList, undo: t.undo, dropRemove: t.dropRemove }}
+      />
     </div>
   );
 }
